@@ -1,0 +1,16 @@
+# virtual environments
+.venv/
+venv/
+env/
+# Python cache
+__pycache__/
+*.py[cod]
+# local database, secrets and logs
+*.sqlite3
+.env
+*.log
+test_results.txt
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db

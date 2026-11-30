@@ -2,6 +2,7 @@ from decimal import Decimal
 
 from django.core.management import call_command
 from django.test import Client, TestCase
+from django.urls import resolve
 
 from .models import Book
 
@@ -18,6 +19,18 @@ class BookViewTests(TestCase):
             "price": "150.50", "published_year": 2021,
             "stock": 5, "description": "Changed",
         }
+
+    def test_each_url_reaches_its_own_view(self):
+        for url, view_name in (
+            ("/books/", "books:book_list"),
+            ("/book/1/", "books:book_detail"),
+            ("/book/1/update/", "books:book_update"),
+            ("/book/1/delete/", "books:book_delete"),
+        ):
+            self.assertEqual(resolve(url).view_name, view_name, url)
+
+    def test_root_redirects_to_book_list(self):
+        self.assertRedirects(self.client.get("/"), "/books/")
 
     def test_list(self):
         self.assertContains(self.client.get("/books/"), "Test Book")
